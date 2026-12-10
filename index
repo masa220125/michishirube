@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ミチシルベ｜ロック画面に貼れる旅のしおり＆精算レシート手帖</title>
+  <meta name="description" content="時計と被らないロック画面しおり＆帰りの電車で迷わない立替精算レシート手帖。登録不要・ブラウザ完結のデジタル文具。" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zen Kaku Gothic New"', 'sans-serif'],
+            serif: ['"Shippori Mincho"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: {
+              50: '#FCFBF9',
+              100: '#F7F4EF',
+              200: '#EFEAE1',
+              300: '#E2DACB',
+              400: '#C9BEA9',
+            },
+            sumi: {
+              900: '#23201D',
+              800: '#3A3530',
+              600: '#686058',
+              400: '#968D82',
+            },
+            terracotta: {
+              500: '#C85A32',
+              600: '#B04A25',
+              100: '#F8EAE4',
+            },
+            sage: {
+              600: '#5B6E58',
+              500: '#6D826A',
+              100: '#EBF0EA',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F4EF;
+      color: #23201D;
+      font-feature-settings: "palt";
+      background-image: radial-gradient(#DED7C8 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFEAE1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9BEA9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #968D82;
+    }
+
+    /* 横スクロールバー非表示（見本バー用） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      background: #E2DACB;
+      height: 5px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5.5px;
+      background-color: #FCFBF9;
+      border: 2px solid #C85A32;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(35, 32, 29, 0.25);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+
+    .perforated-bottom {
+      border-bottom: 1.5px dashed #D6CCB9;
+    }
+
+    #previewStage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    #mainCanvas {
+      max-width: 100%;
+      max-height: calc(100vh - 215px);
+      width: auto;
+      height: auto;
+      box-shadow: 0 18px 45px -12px rgba(35, 32, 29, 0.22), 0 2px 6px -1px rgba(35, 32, 29, 0.08);
+      border-radius: 6px;
+      background-color: #FCFBF9;
+    }
+
+    @media (max-width: 1023px) {
+      #mainCanvas {
+        max-height: calc(100vh - 245px);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta-500 selection:text-white">
+
+  <!-- =====================================================================
+       ヘッダー：スマホでも1行でピタッと収まるスッキリ設計
+  ====================================================================== -->
+  <header class="border-b border-paper-300 bg-paper-50/95 backdrop-blur-sm sticky top-0 z-30 px-3.5 sm:px-5 lg:px-7 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <a href="https://creativela-portal.creativela.workers.dev/" title="CreativeLA トップへ戻る" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-sumi-900 text-paper-50 flex items-center justify-center shadow-sm shrink-0 hover:bg-terracotta-500 transition">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+        </svg>
+      </a>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="font-serif font-extrabold text-base sm:text-xl tracking-tight text-sumi-900 whitespace-nowrap">ミチシルベ</h1>
+          <span class="hidden sm:inline-block text-[10px] font-mono tracking-widest uppercase px-1.5 py-0.5 rounded bg-paper-200 text-sumi-600 border border-paper-300 whitespace-nowrap">TRAVEL &amp; PARK NOTE</span>
+        </div>
+        <p class="text-[11px] text-sumi-600 hidden md:block truncate">時計とかぶらないロック画面しおり ＆ 帰りの電車で迷わない立替レシート手帖</p>
+      </div>
+    </div>
+
+    <!-- 右側アクション -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button id="resetDataBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-paper-300 bg-paper-50 hover:bg-paper-200 text-[11px] sm:text-xs font-bold text-sumi-600 whitespace-nowrap transition" title="入力内容を初期見本に戻す">
+        初期化
+      </button>
+
+      <button id="copyLineTextBtn" type="button" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-paper-300 bg-paper-50 hover:bg-paper-200 text-xs font-bold text-sumi-800 whitespace-nowrap transition" title="LINEのトークにそのまま貼れる文字版しおりをコピー">
+        <svg class="w-3.5 h-3.5 text-sage-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        <span>LINE用メモをコピー</span>
+      </button>
+
+      <div id="passStatusBadge" class="hidden px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-sage-100 text-sage-600 border border-sage-500/30 items-center gap-1 whitespace-nowrap">
+        <span>● PRO解除済</span>
+      </div>
+
+      <button id="openPassModalBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-terracotta-100 hover:bg-terracotta-500 hover:text-white text-terracotta-600 border border-terracotta-500/30 transition flex items-center gap-1 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+        </svg>
+        <span>PRO解放</span>
+      </button>
+
+      <button id="headerSaveBtn" type="button" class="hidden sm:flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-sumi-900 hover:bg-sumi-800 text-paper-50 shadow-sm active:scale-[0.99] whitespace-nowrap transition">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>画像を書き出す</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       メインワークスペース
+  ====================================================================== -->
+  <main class="flex-1 flex flex-col lg:flex-row lg:h-[calc(100vh-3.6rem)] lg:overflow-hidden pb-16 lg:pb-0">
+
+    <!-- 左カラム：手帖編集デスク -->
+    <section id="editorPane" class="w-full lg:w-[490px] xl:w-[530px] bg-paper-50 border-b lg:border-b-0 lg:border-r border-paper-300 flex flex-col lg:h-full">
+
+      <!-- 実例テンプレートバー -->
+      <div class="px-3.5 sm:px-4 py-2 bg-paper-100 border-b border-paper-300 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span class="text-[11px] font-bold text-sumi-600 shrink-0 mr-0.5">見本:</span>
+        <button type="button" data-sample="park" class="sample-btn shrink-0 px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-sumi-900 text-paper-50 transition">
+          テーマパーク開園待ち
+        </button>
+        <button type="button" data-sample="onsen" class="sample-btn shrink-0 px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-medium bg-paper-50 hover:bg-paper-200 text-sumi-800 border border-paper-300 transition">
+          1泊2日・箱根温泉旅
+        </button>
+        <button type="button" data-sample="cafe" class="sample-btn shrink-0 px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-medium bg-paper-50 hover:bg-paper-200 text-sumi-800 border border-paper-300 transition">
+          カフェ巡り＆遠征ライブ
+        </button>
+      </div>
+
+      <!-- 編集ステップ切替タブ -->
+      <div class="grid grid-cols-3 border-b border-paper-300 bg-paper-100/60 p-1.5 gap-1">
+        <button type="button" data-etab="etab-schedule" class="etab-btn py-2 px-1.5 rounded-md text-[11px] sm:text-xs font-bold bg-paper-50 text-sumi-900 shadow-sm border border-paper-300/80 whitespace-nowrap transition">
+          1. 予定と持ち物
+        </button>
+        <button type="button" data-etab="etab-budget" class="etab-btn py-2 px-1.5 rounded-md text-[11px] sm:text-xs font-bold text-sumi-600 hover:text-sumi-900 whitespace-nowrap transition">
+          2. 予算と立替精算
+        </button>
+        <button type="button" data-etab="etab-design" class="etab-btn py-2 px-1.5 rounded-md text-[11px] sm:text-xs font-bold text-sumi-600 hover:text-sumi-900 whitespace-nowrap transition">
+          3. 紙とデザイン
+        </button>
+      </div>
+
+      <!-- スクロール可能な編集フォーム本体 -->
+      <div class="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-5">
+
+        <!-- =====================================================
+             編集タブ1：旅の基本情報・タイムテーブル・持ち物メモ
+        ====================================================== -->
+        <div id="etab-schedule" class="etab-panel space-y-5">
+
+          <!-- タイトル・日付・メンバー -->
+          <div class="p-3.5 rounded-xl bg-paper-100/80 border border-paper-300 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-sumi-800 font-serif">表紙・ヘッダー情報</span>
+              <!-- DAY 1 / DAY 2 切替 -->
+              <div class="inline-flex rounded-lg border border-paper-300 bg-paper-50 p-0.5 shrink-0">
+                <button type="button" data-day="1" class="day-tab-btn px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sumi-900 text-paper-50 whitespace-nowrap transition">DAY 1</button>
+                <button type="button" data-day="2" class="day-tab-btn px-2.5 py-0.5 rounded-md text-[11px] font-bold text-sumi-600 hover:text-sumi-900 whitespace-nowrap transition flex items-center gap-1">
+                  <span>DAY 2</span>
+                  <span id="day2LockMark" class="text-[9px] text-terracotta-500 font-mono">PRO</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-sumi-600 mb-1">お出かけ・旅のタイトル</label>
+              <input type="text" id="tripTitleInput" maxlength="28" class="w-full px-3 py-1.5 rounded-lg bg-paper-50 border border-paper-300 text-sm font-bold text-sumi-900 focus:outline-none focus:border-terracotta-500" placeholder="例：冬のテーマパーク開園待ち計画" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-sumi-600 mb-1">日付・曜日</label>
+                <input type="text" id="tripDateInput" maxlength="20" class="w-full px-2.5 py-1.5 rounded-lg bg-paper-50 border border-paper-300 text-xs font-mono text-sumi-900 focus:outline-none focus:border-terracotta-500" placeholder="2026.12.19 SAT" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-sumi-600 mb-1">服装・天気・集合メモ</label>
+                <input type="text" id="tripNoteInput" maxlength="22" class="w-full px-2.5 py-1.5 rounded-lg bg-paper-50 border border-paper-300 text-xs text-sumi-900 focus:outline-none focus:border-terracotta-500" placeholder="晴れ 9℃ / カイロ＆充電必須" />
+              </div>
+            </div>
+          </div>
+
+          <!-- タイムライン予定リスト -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="text-xs font-bold text-sumi-900 font-serif">当日のタイムテーブル (<span id="currentDayLabel">DAY 1</span>)</h2>
+                <p class="text-[11px] text-sumi-600">予約時間や集合場所を入れておくと当日迷いません</p>
+              </div>
+              <button id="addScheduleItemBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-sm whitespace-nowrap transition">
+                ＋ 予定追加
+              </button>
+            </div>
+
+            <div id="scheduleListContainer" class="space-y-2.5"></div>
+          </div>
+
+          <!-- 忘れ物チェックリスト -->
+          <div class="p-3.5 rounded-xl bg-paper-100/80 border border-paper-300 space-y-2">
+            <label class="block text-xs font-bold text-sumi-900 font-serif">持ち物・事前チェックメモ（読点「、」または改行区切り）</label>
+            <textarea id="packingInput" rows="2" class="w-full px-3 py-2 rounded-lg bg-paper-50 border border-paper-300 text-xs text-sumi-900 focus:outline-none focus:border-terracotta-500" placeholder="モバイルバッテリー、QRチケット表示確認、カイロ、身分証"></textarea>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             編集タブ2：メンバー・予算・立替割り勘エンジン
+        ====================================================== -->
+        <div id="etab-budget" class="etab-panel hidden space-y-5">
+
+          <!-- 参加メンバー登録 -->
+          <div class="p-3.5 rounded-xl bg-paper-100/80 border border-paper-300 space-y-2">
+            <label class="block text-xs font-bold text-sumi-900 font-serif">一緒に行くメンバー（読点「、」またはカンマ区切り）</label>
+            <input type="text" id="membersInput" class="w-full px-3 py-1.5 rounded-lg bg-paper-50 border border-paper-300 text-xs font-bold text-sumi-900 focus:outline-none focus:border-terracotta-500" placeholder="そうた、みゆ、けんた" />
+            <p class="text-[11px] text-sumi-600">※ここに入れた名前が「誰が立て替えたか」の選択肢とレシートの精算欄に連動します。</p>
+          </div>
+
+          <!-- 費用・立替リスト -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="text-xs font-bold text-sumi-900 font-serif">チケット・ごはん代（予算＆立替メモ）</h2>
+                <p class="text-[11px] text-sumi-600">「これから払う予算」と「立替済みの金額」を混ぜて入力OK</p>
+              </div>
+              <button id="addExpenseBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-sm whitespace-nowrap transition">
+                ＋ 項目追加
+              </button>
+            </div>
+
+            <div id="expenseListContainer" class="space-y-2"></div>
+          </div>
+
+          <!-- リアルタイム精算プレビューボックス -->
+          <div class="p-4 rounded-xl bg-paper-50 border-2 border-dashed border-paper-300 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-paper-200 pb-2">
+              <span class="text-xs font-bold text-sumi-600">旅の合計金額（予算＋立替）</span>
+              <span id="summaryTotalYen" class="font-mono font-bold text-base text-sumi-900">¥0</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-paper-200 pb-2">
+              <span class="text-xs font-bold text-sumi-600">1人あたりの実質負担額</span>
+              <span id="summaryPerPersonYen" class="font-mono font-bold text-sm text-terracotta-600">¥0 / 人</span>
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold text-sage-600 mb-1.5">帰りの電車で迷わない・最小送金ルート（立替精算のみ計算）</span>
+              <div id="settlementPreviewList" class="space-y-1 text-xs font-mono text-sumi-800"></div>
+            </div>
+            <button type="button" id="jumpToReceiptModeBtn" class="w-full mt-2 py-2.5 rounded-lg bg-paper-200 hover:bg-paper-300 text-xs font-bold text-sumi-900 transition">
+              🧾 レシート精算シート画面でプレビューを見る →
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             編集タブ3：紙の質感テーマ・ロック画面余白・奥付署名
+        ====================================================== -->
+        <div id="etab-design" class="etab-panel hidden space-y-5">
+
+          <!-- 無料ペーパースタイル 3種 -->
+          <div>
+            <label class="block text-xs font-bold text-sumi-800 font-serif mb-2">紙と印刷のスタイル（標準・無料 3種）</label>
+            <div id="freeThemeGrid" class="grid grid-cols-1 gap-2"></div>
+          </div>
+
+          <!-- PRO限定ペーパースタイル 3種 -->
+          <div class="pt-3 border-t border-paper-300">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-bold text-terracotta-600 font-serif">特別装丁ペーパー（PRO限定 3種）</label>
+              <span class="text-[10px] text-sumi-600">プレビュー自由</span>
+            </div>
+            <div id="plusThemeGrid" class="grid grid-cols-1 gap-2"></div>
+
+            <div id="oshiColorWrap" class="hidden mt-2.5 p-3 rounded-xl bg-paper-100 border border-paper-300 flex items-center justify-between">
+              <span class="text-xs font-bold text-sumi-800">推し色・テーマカラーを選ぶ</span>
+              <div class="flex items-center gap-2">
+                <input type="color" id="oshiColorPicker" value="#D96B8A" class="w-8 h-8 rounded cursor-pointer border border-paper-300 bg-transparent" />
+                <span id="oshiColorHex" class="text-xs font-mono text-sumi-600">#D96B8A</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ロック画面専用の時計よけ余白スライダー -->
+          <div class="pt-3 border-t border-paper-300 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-sumi-800 font-serif">ロック画面の「時計よけ上部余白」調整</label>
+              <span id="clockMarginVal" class="text-xs font-mono text-sumi-600">390 px</span>
+            </div>
+            <input type="range" id="clockMarginSlider" min="240" max="540" step="10" value="390" class="w-full" />
+            <p class="text-[11px] text-sumi-600">iPhoneやAndroidのロック画面時計と重ならないよう、スケジュール開始位置を上下に微調整できます。</p>
+          </div>
+
+          <!-- 奥付（クレジット署名）設定 -->
+          <div class="pt-3 border-t border-paper-300 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-sumi-800 font-serif">手帖の奥付（フッター刻印）</label>
+              <span id="colophonTag" class="text-[10px] px-2 py-0.5 rounded bg-paper-200 text-sumi-600 font-mono">標準: michishirube刻印</span>
+            </div>
+
+            <div id="freeColophonBox" class="p-3.5 rounded-xl bg-paper-100 border border-paper-300 flex items-center justify-between gap-3">
+              <p class="text-xs text-sumi-800 leading-relaxed">
+                下部に小さく <span class="font-mono font-semibold">printed by michishirube</span> と入ります。PROパスで消去、または記念日刻印に変えられます。
+              </p>
+              <button type="button" id="colophonUnlockBtn" class="shrink-0 px-3 py-1.5 rounded-lg bg-terracotta-500 text-white text-xs font-bold hover:bg-terracotta-600 whitespace-nowrap transition">
+                PRO案内
+              </button>
+            </div>
+
+            <div id="plusColophonBox" class="hidden p-3.5 rounded-xl bg-sage-100/70 border border-sage-500/30 space-y-2">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-xs font-bold text-sumi-900">オリジナルの記念日・名前を刻印する</span>
+                <input type="checkbox" id="showCustomColophonToggle" checked class="rounded border-paper-400 text-sage-600 focus:ring-0" />
+              </label>
+              <input type="text" id="customColophonInput" value="2026 WINTER — SOTA & MIYU" maxlength="36" placeholder="例: 2026.12.19 SOTA & MIYU / 刻印なしも可" class="w-full px-3 py-1.5 rounded-lg bg-paper-50 border border-paper-300 text-xs font-mono text-sumi-900 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- 共有URL・データ保存に関する注意書き -->
+          <div class="p-3 rounded-xl bg-paper-100/70 border border-paper-300 text-[11px] text-sumi-600 leading-relaxed">
+            <strong>データの保存と共有URLについて：</strong>入力内容はブラウザ内に自動保存されます。共有URLはURL自体にスケジュール情報が含まれるため、URLを知っている人全員が閲覧できます。
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 右カラム：3フォーマット切替＆リアルタイム印刷プレビューステージ -->
+    <section id="previewPane" class="hidden lg:flex flex-1 flex-col justify-between p-3 sm:p-5 lg:p-6 overflow-hidden select-none">
+
+      <!-- 上部：3つの出力フォーマット切替 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 z-10">
+        <div class="inline-flex p-1 rounded-xl bg-paper-200/90 border border-paper-300 shadow-sm max-w-full overflow-x-auto no-scrollbar" id="formatSelector">
+          <button type="button" data-format="lockscreen" class="fmt-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sumi-900 text-paper-50 shadow-sm whitespace-nowrap transition">
+            📱 ロック画面壁紙
+          </button>
+          <button type="button" data-format="ticket" class="fmt-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sumi-800 hover:text-sumi-900 whitespace-nowrap transition">
+            🎟️ チケット風しおり
+          </button>
+          <button type="button" data-format="receipt" class="fmt-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sumi-800 hover:text-sumi-900 whitespace-nowrap transition">
+            🧾 立替・予算レシート
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label id="clockGuideToggleWrap" class="cursor-pointer px-3 py-1.5 rounded-lg bg-paper-50 border border-paper-300 text-xs font-bold text-sumi-800 flex items-center gap-1.5 shadow-sm hover:bg-paper-100 whitespace-nowrap transition">
+            <input type="checkbox" id="clockGuideToggle" checked class="rounded border-paper-400 text-terracotta-500 focus:ring-0" />
+            <span>時計位置ガイド表示</span>
+          </label>
+          <span id="canvasSizeTag" class="hidden xl:inline-block px-2.5 py-1 rounded-md bg-paper-200/80 text-[11px] font-mono text-sumi-600">1080 × 1920 px</span>
+        </div>
+      </div>
+
+      <!-- 中央：高解像度HTML5 Canvasプレビュー -->
+      <div class="my-2 flex-1 flex items-center justify-center overflow-hidden">
+        <div id="previewStage">
+          <canvas id="mainCanvas" width="1080" height="1920"></canvas>
+        </div>
+      </div>
+
+      <!-- 下部：保存＆共有アクションバー -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 z-10">
+        <p class="text-[11px] text-sumi-600">
+          ※時計ガイド（09:41）は保存画像には写りません。共有URLはURLを知る人全員が閲覧できます。
+        </p>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button id="shareUrlBtn" type="button" class="px-3.5 py-2 rounded-xl border border-paper-300 bg-paper-50 hover:bg-paper-200 text-xs font-bold text-sumi-800 whitespace-nowrap transition">
+            共有URLをコピー
+          </button>
+          <button id="mainSaveBtn" type="button" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-bold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2 whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span id="mainSaveBtnLabel">高画質PNGを保存する</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       スマホ専用：下部固定切替バー
+  ====================================================================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-paper-50/95 backdrop-blur-md border-t border-paper-300 z-40 px-3 py-2 grid grid-cols-2 gap-2">
+    <button id="mobileShowEditorBtn" type="button" class="py-2 rounded-xl text-xs font-bold bg-sumi-900 text-paper-50 transition">
+      ✏️ 予定・予算を編集
+    </button>
+    <button id="mobileShowPreviewBtn" type="button" class="py-2 rounded-xl text-xs font-bold bg-terracotta-500 text-white shadow-sm transition">
+      📱 しおり・レシートを見る
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       PROライセンス解除モーダル（個別コード & 共通パス対応）
+  ====================================================================== -->
+  <div id="passModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sumi-900/60 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl bg-paper-50 border border-paper-300 shadow-2xl overflow-hidden">
+      <div class="p-6 bg-paper-100 perforated-bottom relative">
+        <button id="closePassModalBtn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-paper-200 hover:bg-paper-300 text-sumi-800 flex items-center justify-center text-sm font-bold transition">
+          ✕
+        </button>
+        <span class="inline-block text-[11px] font-mono tracking-wider uppercase px-2.5 py-0.5 rounded bg-terracotta-100 text-terracotta-600 border border-terracotta-500/30 font-bold mb-2">
+          CreativeLA PRO LICENSE
+        </span>
+        <h2 class="font-serif text-xl font-extrabold text-sumi-900">ミチシルベ PROパス（買い切り型）</h2>
+        <p class="text-xs text-sumi-600 mt-1.5 leading-relaxed">
+          月額課金なしの一度きり買い切りライセンスです。CreativeLA「全ツール共通PROパス」でもそのまま解除できます。
+        </p>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <ul class="space-y-2.5 text-xs sm:text-sm text-sumi-800">
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+            <span><b>特別装丁ペーパー全6種 ＆ 推し色カスタム解放</b>（城下町羊皮紙・温泉レトロ和紙・推し活パステル）</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+            <span><b>1泊2日・連泊旅行に便利な「DAY 2」しおり書き出し解放</b></span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+            <span><b>下部クレジット消去 ＆ 記念日・名前のオリジナル奥付刻印</b></span>
+          </li>
+        </ul>
+
+        <a id="notePassLink" href="https://note.com/masa_ai25/n/n8f8dbcd856e3" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-terracotta-500 hover:bg-terracotta-600 text-white shadow-md transition flex items-center justify-center gap-2">
+          <span>noteでPROパスコードを入手する</span>
+          <span>↗</span>
+        </a>
+
+        <div class="pt-4 border-t border-paper-300">
+          <label class="block text-xs font-bold text-sumi-800 mb-2">パスコードをお持ちの方はこちらに入力</label>
+          <div class="flex gap-2">
+            <input type="text" id="passCodeInput" placeholder="MICHISHIRUBE-PRO-XXXX" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-paper-300 text-xs sm:text-sm font-mono text-sumi-900 uppercase focus:outline-none focus:border-terracotta-500" />
+            <button id="verifyPassBtn" type="button" class="px-4 py-2 rounded-xl bg-sumi-900 hover:bg-sumi-800 text-paper-50 text-xs font-bold shrink-0 transition">
+              解除する
+            </button>
+          </div>
+          <p class="text-[11px] text-sumi-600 mt-1.5">※共通パス（CLA-ALL-XXXX）もこちらに入力できます。</p>
+          <p id="passErrorMsg" class="text-xs text-terracotta-600 mt-2 hidden">パスコードが一致しません。ハイフンを含めてご確認ください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通知トースト -->
+  <div id="toastBox" class="fixed bottom-18 lg:bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const NOTE_ARTICLE_URL = "https://note.com/masa_ai25/n/n8f8dbcd856e3";
+
+    // 個別PROコード ＋ 全ツール共通PROパスコード対応
+    const VALID_PASSCODES = [
+      "MICHISHIRUBE-PRO-2026",
+      "CLA-ALL-2026"
+    ];
+
+    const STORAGE_STATE_KEY = "michishirube_notebook_state_v1";
+    const STORAGE_PASS_KEY  = "michishirube_notebook_pass_v1";
+
+    const CATEGORIES = {
+      move:  { label: '移動・入園', short: 'MOVE' },
+      pass:  { label: 'パス・予約', short: 'PASS' },
+      food:  { label: 'ごはん・休憩', short: 'CAFE' },
+      photo: { label: 'ショー・写真', short: 'SPOT' },
+      shop:  { label: 'おみやげ・宿', short: 'GIFT' }
+    };
+
+    const PAPER_THEMES = [
+      {
+        id: 'zine-kraft',
+        name: 'クラフト雑誌（POPEYE / ZINE風）',
+        desc: '生成りクリーム紙と墨インク・テラコッタ朱色の王道装丁',
+        isPlus: false,
+        bg: '#F7F3EB',
+        cardBg: '#FCFBF8',
+        ink: '#221F1C',
+        subInk: '#6E655C',
+        accent: '#C85A32',
+        accentSoft: 'rgba(200, 90, 50, 0.12)',
+        line: '#DCD4C6',
+        useSerifTitle: false
+      },
+      {
+        id: 'park-twilight',
+        name: 'パーク・トワイライト（夜の遊園地）',
+        desc: '閉園まで遊び尽くす日に似合うミッドナイト紺と金箔調',
+        isPlus: false,
+        bg: '#131826',
+        cardBg: '#1B2234',
+        ink: '#F6F2E9',
+        subInk: '#A3ABC0',
+        accent: '#DFB668',
+        accentSoft: 'rgba(223, 182, 104, 0.16)',
+        line: '#2E3852',
+        useSerifTitle: true
+      },
+      {
+        id: 'cafe-mono',
+        name: '韓国カフェ・モノクローム（感熱紙）',
+        desc: '白黒コントラストが美しいミニマルなカフェレシート紙',
+        isPlus: false,
+        bg: '#F4F4F2',
+        cardBg: '#FFFFFF',
+        ink: '#161616',
+        subInk: '#666666',
+        accent: '#161616',
+        accentSoft: 'rgba(22, 22, 22, 0.08)',
+        line: '#D8D8D4',
+        useSerifTitle: false
+      },
+      {
+        id: 'castle-parchment',
+        name: 'ファンタジー城下町（アンティーク羊皮紙）',
+        desc: '物語の世界へ出かける日に。羊皮紙と深紅シーリング調',
+        isPlus: true,
+        bg: '#EFE5D4',
+        cardBg: '#F8F2E7',
+        ink: '#2C1E18',
+        subInk: '#6E5649',
+        accent: '#8E2B2B',
+        accentSoft: 'rgba(142, 43, 43, 0.12)',
+        line: '#D3C2A8',
+        useSerifTitle: true
+      },
+      {
+        id: 'onsen-washi',
+        name: '温泉レトロ活版（生成り和紙と朱印）',
+        desc: '箱根・京都・食べ歩き旅に映える明朝体と朱肉スタンプ',
+        isPlus: true,
+        bg: '#F5EFE4',
+        cardBg: '#FAF7F0',
+        ink: '#1F2421',
+        subInk: '#5F6660',
+        accent: '#C94234',
+        accentSoft: 'rgba(201, 66, 52, 0.12)',
+        line: '#D8CFC0',
+        useSerifTitle: true
+      },
+      {
+        id: 'oshi-pastel',
+        name: '推し活パステル（方眼手帖・色変更可）',
+        desc: '好きなメンバーカラー・テーマ色に染められる方眼ノート',
+        isPlus: true,
+        bg: '#FCF9FA',
+        cardBg: '#FFFFFF',
+        ink: '#2D262B',
+        subInk: '#786B74',
+        accent: '#D96B8A',
+        accentSoft: 'rgba(217, 107, 138, 0.14)',
+        line: '#EAE0E5',
+        useSerifTitle: false,
+        gridPaper: true
+      }
+    ];
+
+    const SAMPLE_TEMPLATES = {
+      park: {
+        title: '冬のテーマパーク開園待ち＆満喫計画',
+        date: '2026.12.19 SAT',
+        note: '晴 9℃ / 防寒カイロ＆モバイル充電必須',
+        themeId: 'park-twilight',
+        packing: 'モバイルバッテリー2個、QRチケット事前表示、貼るカイロ、レジャーシート',
+        members: 'そうた、みゆ、けんた',
+        days: {
+          1: [
+            { time: '07:45', title: '駅改札前集合・コインロッカー確保', memo: '厚手コート以外の荷物を預けて身軽に', cat: 'move', badge: '集合' },
+            { time: '09:00', title: '入園！同時に有料パス＆昼食オーダー取得', memo: '入園後すぐベンチ横でアプリ操作', cat: 'pass', badge: '最重要' },
+            { time: '09:40', title: '新エリア散策 ＆ 朝イチ人気アトラクション', memo: '待ち時間40分以内のうちに奥から回る', cat: 'photo', badge: '' },
+            { time: '11:30', title: '混雑前にモバイルオーダーで早めランチ', memo: '席を先に確保してから受け取りボタンを押す', cat: 'food', badge: '予約済' },
+            { time: '15:15', title: '昼パレード鑑賞 ＆ チュロス休憩', memo: '日当たりが良いプラザ周辺でホットドリンク', cat: 'photo', badge: '' },
+            { time: '17:30', title: '有料パス枠でメインアトラクション乗車', memo: '夕景がいちばん綺麗な時間帯！', cat: 'pass', badge: 'パス枠' },
+            { time: '19:30', title: '夜のショー鑑賞 ＆ 閉園前におみやげ購入', memo: 'お菓子は20時前に買っておくとレジが空く', cat: 'shop', badge: '' }
+          ],
+          2: [
+            { time: '09:30', title: 'ホテル朝食ビュッフェ ＆ チェックアウト', memo: '荷物は駅のウェルカムセンターへ預ける', cat: 'food', badge: 'DAY2' },
+            { time: '11:00', title: '映画＆カフェでのんびり余韻会', memo: '昨日の写真アルバム共有と立替精算', cat: 'shop', badge: '' }
+          ]
+        },
+        expenses: [
+          { title: '1デーパスポート（3人分まとめ購入）', amount: 28200, paidBy: 'そうた' },
+          { title: '朝イチ有料時間指定パス（3人分）', amount: 6000, paidBy: 'みゆ' },
+          { title: 'モバイルオーダー昼食＆チュロス代', amount: 5400, paidBy: 'けんた' },
+          { title: 'コインロッカー＆帰りのタクシー割り勘', amount: 2400, paidBy: 'みゆ' },
+          { title: '夜ディナー＆おみやげ予備費（当日予算）', amount: 9000, paidBy: '__BUDGET__' }
+        ]
+      },
+      onsen: {
+        title: '箱根湯本〜強羅 食べ歩きと露天風呂の旅',
+        date: '2027.01.16 SAT - 01.17 SUN',
+        note: 'ロマンスカー展望席 / 現金小銭を多めに用意',
+        themeId: 'onsen-washi',
+        packing: 'ロマンスカー特急券、現金（食べ歩き用）、保湿ケア、カメラ充電器',
+        members: 'はるか、なお、あおい',
+        days: {
+          1: [
+            { time: '08:50', title: '新宿駅ロマンスカーホーム集合', memo: 'コーヒーと駅弁を買ってから乗車！', cat: 'move', badge: '特急予約' },
+            { time: '10:35', title: '箱根湯本着・商店街で湯葉丼＆温泉まんじゅう', memo: '行列ができる前に整理券を発券する', cat: 'food', badge: '人気店' },
+            { time: '13:15', title: '彫刻の森美術館 ＆ 足湯カフェ', memo: 'ステンドグラス塔で写真タイム', cat: 'photo', badge: '' },
+            { time: '15:30', title: '強羅の温泉宿チェックイン・貸切露天風呂', memo: '16:00枠で貸切風呂を予約済み', cat: 'pass', badge: '予約済' },
+            { time: '18:30', title: 'お部屋で冬の懐石料理と地酒乾杯', memo: '浴衣に着替えて集合', cat: 'food', badge: '' }
+          ],
+          2: [
+            { time: '09:30', title: '大涌谷ロープウェイで黒たまご＆富士山ビュー', memo: '風が強いのでマフラー必須', cat: 'photo', badge: '絶景' },
+            { time: '12:00', title: '芦ノ湖畔ベーカリーでランチ＆海賊船', memo: 'テラス席ねらい', cat: 'food', badge: '' },
+            { time: '15:30', title: '湯本駅前で干物とラスクのお土産タイム', memo: '16:20発のロマンスカーで帰路へ', cat: 'shop', badge: '' }
+          ]
+        },
+        expenses: [
+          { title: '温泉旅館 1泊2食付き宿泊代（事前決済）', amount: 54000, paidBy: 'はるか' },
+          { title: 'ロマンスカー往復特急券（3名分）', amount: 7200, paidBy: 'なお' },
+          { title: '箱根フリーパス＆美術館チケット', amount: 15000, paidBy: 'あおい' },
+          { title: '食べ歩き・カフェ予算（現地払い）', amount: 9000, paidBy: '__BUDGET__' }
+        ]
+      },
+      cafe: {
+        title: '淡色カフェ巡り＆ドーム遠征DAY',
+        date: '2026.12.26 SAT',
+        note: 'ペンライト電池交換済 / トレカケース持参',
+        themeId: 'oshi-pastel',
+        packing: '電子チケット同行者分配、本人確認書類、双眼鏡、予備電池、アクスタ',
+        members: 'ゆい、りこ',
+        days: {
+          1: [
+            { time: '10:30', title: '表参道ロースタリーカフェで朝ブランチ', memo: '窓際席でアクスタ＆チケット撮影会', cat: 'food', badge: 'OPEN直後' },
+            { time: '12:45', title: 'ポップアップストア入場整理券枠', memo: '12:40までにQRコード画面を出して整列', cat: 'pass', badge: '整理券済' },
+            { time: '14:30', title: 'ドーム到着・グッズ受取＆フォトスポット', memo: 'トイレは駅ビル側で済ませておく！', cat: 'photo', badge: '受取予約' },
+            { time: '17:00', title: 'アリーナ公演 開演（約2時間45分）', memo: '終演後は規制退場あり', cat: 'pass', badge: 'ゲート22' },
+            { time: '20:30', title: '予約済みビストロで感想戦ディナー', memo: '乾杯プレート予約済み！', cat: 'food', badge: '予約済' }
+          ],
+          2: [
+            { time: '11:00', title: 'ホテルレイトチェックアウト＆ランチ', memo: '余韻ひたひたブランチ', cat: 'food', badge: '' }
+          ]
+        },
+        expenses: [
+          { title: '公演チケット2連番（手数料込）', amount: 25600, paidBy: 'ゆい' },
+          { title: '打ち上げビストロコース予約デポジット', amount: 8400, paidBy: 'りこ' },
+          { title: '朝カフェ＆タクシー移動', amount: 4200, paidBy: 'りこ' }
+        ]
+      }
+    };
+
+    let state = {
+      hasPass: false,
+      format: 'lockscreen',
+      showClockGuide: true,
+      clockMargin: 390,
+      activeDay: 1,
+      themeId: 'zine-kraft',
+      oshiColor: '#D96B8A',
+      showCustomColophon: true,
+      customColophon: '2026 WINTER — TRAVEL NOTE',
+
+      title: '',
+      date: '',
+      note: '',
+      packing: '',
+      members: 'そうた、みゆ、けんた',
+      days: { 1: [], 2: [] },
+      expenses: []
+    };
+
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('notePassLink').href = NOTE_ARTICLE_URL;
+
+      if (localStorage.getItem(STORAGE_PASS_KEY) === 'true') {
+        state.hasPass = true;
+      }
+
+      const loadedFromHash = tryRestoreFromUrlHash();
+      if (!loadedFromHash) {
+        const saved = localStorage.getItem(STORAGE_STATE_KEY);
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            state = { ...state, ...parsed, hasPass: state.hasPass };
+          } catch {
+            applySampleTemplate('park', false);
+          }
+        } else {
+          applySampleTemplate('park', false);
+        }
+      }
+
+      renderThemeButtons();
+      syncFormFromState();
+      updatePassUI();
+      bindEvents();
+
+      renderAll();
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+        renderAll();
+      }
+    });
+
+    function saveStateToLocal() {
+      try {
+        const copy = { ...state };
+        delete copy.hasPass;
+        localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(copy));
+      } catch {}
+    }
+
+    function applySampleTemplate(key, notify = true) {
+      const tpl = SAMPLE_TEMPLATES[key];
+      if (!tpl) return;
+      state.title = tpl.title;
+      state.date = tpl.date;
+      state.note = tpl.note;
+      state.themeId = tpl.themeId;
+      state.packing = tpl.packing;
+      state.members = tpl.members;
+      state.activeDay = 1;
+      state.days = JSON.parse(JSON.stringify(tpl.days));
+      state.expenses = JSON.parse(JSON.stringify(tpl.expenses));
+
+      syncFormFromState();
+      renderThemeButtons();
+      renderAll();
+      if (notify) showToast(`「${tpl.title}」の見本を読み込みました`);
+    }
+
+    function getMemberList() {
+      const raw = state.members.split(/[、,，\n]+/).map(s => s.trim()).filter(Boolean);
+      return raw.length > 0 ? raw.slice(0, 10) : ['メンバーA', 'メンバーB'];
+    }
+
+    function calculateBudgetAndSettlement() {
+      const members = getMemberList();
+      const n = members.length;
+
+      let totalAll = 0;
+      let totalPaidAlready = 0;
+      let totalUpcomingBudget = 0;
+      const paidByMap = {};
+      members.forEach(m => { paidByMap[m] = 0; });
+
+      state.expenses.forEach(ex => {
+        const amt = Math.max(0, Number(ex.amount) || 0);
+        totalAll += amt;
+        if (ex.paidBy === '__BUDGET__' || !members.includes(ex.paidBy)) {
+          totalUpcomingBudget += amt;
+        } else {
+          totalPaidAlready += amt;
+          paidByMap[ex.paidBy] = (paidByMap[ex.paidBy] || 0) + amt;
+        }
+      });
+
+      const perPersonAll = n > 0 ? Math.round(totalAll / n) : 0;
+      const perPersonPaid = n > 0 ? totalPaidAlready / n : 0;
+
+      const debtors = [];
+      const creditors = [];
+      members.forEach(m => {
+        const net = (paidByMap[m] || 0) - perPersonPaid;
+        if (net < -1) debtors.push({ name: m, amount: -net });
+        else if (net > 1) creditors.push({ name: m, amount: net });
+      });
+
+      debtors.sort((a, b) => b.amount - a.amount);
+      creditors.sort((a, b) => b.amount - a.amount);
+
+      const transfers = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const pay = Math.min(debtors[i].amount, creditors[j].amount);
+        const rounded = Math.round(pay);
+        if (rounded > 0) {
+          transfers.push({
+            from: debtors[i].name,
+            to: creditors[j].name,
+            amount: rounded
+          });
+        }
+        debtors[i].amount -= pay;
+        creditors[j].amount -= pay;
+        if (debtors[i].amount < 1) i++;
+        if (creditors[j].amount < 1) j++;
+      }
+
+      return {
+        members,
+        totalAll,
+        totalPaidAlready,
+        totalUpcomingBudget,
+        perPersonAll,
+        paidByMap,
+        transfers
+      };
+    }
+
+    function syncFormFromState() {
+      document.getElementById('tripTitleInput').value = state.title;
+      document.getElementById('tripDateInput').value = state.date;
+      document.getElementById('tripNoteInput').value = state.note;
+      document.getElementById('packingInput').value = state.packing;
+      document.getElementById('membersInput').value = state.members;
+      document.getElementById('clockMarginSlider').value = state.clockMargin;
+      document.getElementById('clockMarginVal').textContent = `${state.clockMargin} px`;
+      document.getElementById('oshiColorPicker').value = state.oshiColor;
+      document.getElementById('oshiColorHex').textContent = state.oshiColor.toUpperCase();
+      document.getElementById('showCustomColophonToggle').checked = state.showCustomColophon;
+      document.getElementById('customColophonInput').value = state.customColophon;
+      document.getElementById('currentDayLabel').textContent = `DAY ${state.activeDay}`;
+
+      document.querySelectorAll('.day-tab-btn').forEach(btn => {
+        const d = Number(btn.dataset.day);
+        if (d === state.activeDay) {
+          btn.className = 'day-tab-btn px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sumi-900 text-paper-50 whitespace-nowrap transition flex items-center gap-1';
+        } else {
+          btn.className = 'day-tab-btn px-2.5 py-0.5 rounded-md text-[11px] font-bold text-sumi-600 hover:text-sumi-900 whitespace-nowrap transition flex items-center gap-1';
+        }
+      });
+
+      renderScheduleEditorList();
+      renderExpenseEditorList();
+      updateSettlementSummaryDOM();
+    }
+
+    /* スマホで枠からはみ出さないようにレスポンシブ整理した予定カード描画 */
+    function renderScheduleEditorList() {
+      const container = document.getElementById('scheduleListContainer');
+      container.innerHTML = '';
+      const list = state.days[state.activeDay] || [];
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl border border-dashed border-paper-300 text-center text-xs text-sumi-600">まだ予定がありません。「＋ 予定追加」からタイムテーブルを作りましょう。</div>`;
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-xl bg-paper-50 border border-paper-300 shadow-2xs space-y-2 overflow-hidden';
+
+        const catOptions = Object.entries(CATEGORIES).map(([k, v]) =>
+          `<option value="${k}" ${item.cat === k ? 'selected' : ''}>${v.label}</option>`
+        ).join('');
+
+        row.innerHTML = `
+          <!-- 1段目：時刻 ＋ カテゴリ ＋ 並び替え・削除 -->
+          <div class="flex items-center gap-1.5 min-w-0">
+            <input type="text" data-idx="${idx}" data-field="time" value="${escapeHtml(item.time)}" maxlength="7" placeholder="09:00"
+              class="sched-input w-16 sm:w-20 shrink-0 px-1.5 py-1 rounded-md bg-paper-100 border border-paper-300 text-xs font-mono font-bold text-sumi-900 text-center focus:outline-none focus:border-terracotta-500" />
+            <select data-idx="${idx}" data-field="cat"
+              class="sched-input flex-1 min-w-0 px-2 py-1 rounded-md bg-paper-100 border border-paper-300 text-[11px] font-bold text-sumi-800 focus:outline-none">
+              ${catOptions}
+            </select>
+            <div class="flex items-center gap-0.5 shrink-0">
+              <button type="button" data-act="up" data-idx="${idx}" class="sched-act w-6 h-6 rounded hover:bg-paper-200 text-sumi-600 text-xs flex items-center justify-center" title="上へ">↑</button>
+              <button type="button" data-act="down" data-idx="${idx}" class="sched-act w-6 h-6 rounded hover:bg-paper-200 text-sumi-600 text-xs flex items-center justify-center" title="下へ">↓</button>
+              <button type="button" data-act="del" data-idx="${idx}" class="sched-act w-6 h-6 rounded hover:bg-terracotta-100 text-sumi-400 hover:text-terracotta-600 text-xs flex items-center justify-center" title="削除">✕</button>
+            </div>
+          </div>
+
+          <!-- 2段目：予定タイトル ＋ 強調タグ（枠内にしっかり収まるグリッド） -->
+          <div class="flex items-center gap-1.5 min-w-0">
+            <input type="text" data-idx="${idx}" data-field="title" value="${escapeHtml(item.title)}" maxlength="28" placeholder="予定タイトル（例: 入園＆パス取得）"
+              class="sched-input flex-1 min-w-0 px-2.5 py-1.5 rounded-md bg-white border border-paper-300 text-xs font-bold text-sumi-900 focus:outline-none focus:border-terracotta-500" />
+            <input type="text" data-idx="${idx}" data-field="badge" value="${escapeHtml(item.badge || '')}" maxlength="8" placeholder="タグ"
+              class="sched-input w-20 sm:w-24 shrink-0 px-2 py-1.5 rounded-md bg-terracotta-100/60 border border-terracotta-500/30 text-[11px] font-bold text-terracotta-600 placeholder:text-terracotta-500/50 text-center focus:outline-none" />
+          </div>
+
+          <!-- 3段目：ひとことメモ -->
+          <div>
+            <input type="text" data-idx="${idx}" data-field="memo" value="${escapeHtml(item.memo || '')}" maxlength="34" placeholder="ひとことメモ・集合場所・注意点"
+              class="sched-input w-full px-2.5 py-1 rounded-md bg-white border border-paper-200 text-xs text-sumi-600 focus:outline-none focus:border-terracotta-500" />
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('.sched-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          state.days[state.activeDay][idx][field] = e.target.value;
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('.sched-act').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const act = btn.dataset.act;
+          const arr = state.days[state.activeDay];
+          if (act === 'up' && idx > 0) {
+            [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+          } else if (act === 'down' && idx < arr.length - 1) {
+            [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
+          } else if (act === 'del') {
+            arr.splice(idx, 1);
+          }
+          renderScheduleEditorList();
+          renderAll();
+        });
+      });
+    }
+
+    function renderExpenseEditorList() {
+      const container = document.getElementById('expenseListContainer');
+      container.innerHTML = '';
+      const members = getMemberList();
+
+      if (state.expenses.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl border border-dashed border-paper-300 text-center text-xs text-sumi-600">費用項目がありません。「＋ 項目追加」からチケット代やごはん代を入れてみましょう。</div>`;
+        return;
+      }
+
+      state.expenses.forEach((ex, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-2.5 rounded-xl bg-paper-50 border border-paper-300 space-y-1.5 sm:space-y-0 sm:flex sm:items-center sm:gap-2';
+
+        const memberOpts = [
+          `<option value="__BUDGET__" ${ex.paidBy === '__BUDGET__' ? 'selected' : ''}>これから(予算)</option>`,
+          ...members.map(m => `<option value="${escapeHtml(m)}" ${ex.paidBy === m ? 'selected' : ''}>${escapeHtml(m)} が立替</option>`)
+        ].join('');
+
+        row.innerHTML = `
+          <div class="flex items-center gap-1.5 flex-1 min-w-0">
+            <input type="text" data-idx="${idx}" data-field="title" value="${escapeHtml(ex.title)}" maxlength="26" placeholder="項目（例: チケット代）"
+              class="exp-input flex-1 min-w-0 px-2.5 py-1.5 rounded-md bg-white border border-paper-300 text-xs font-bold text-sumi-900 focus:outline-none focus:border-terracotta-500" />
+            <button type="button" data-idx="${idx}" class="exp-del sm:hidden w-7 h-7 rounded hover:bg-terracotta-100 text-sumi-400 hover:text-terracotta-600 text-xs flex items-center justify-center shrink-0">✕</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1 flex-1 sm:flex-initial">
+              <span class="text-xs font-mono text-sumi-600">¥</span>
+              <input type="number" data-idx="${idx}" data-field="amount" value="${Number(ex.amount) || 0}" min="0" step="100"
+                class="exp-input w-full sm:w-24 px-2 py-1 rounded-md bg-white border border-paper-300 text-xs font-mono font-bold text-sumi-900 text-right focus:outline-none focus:border-terracotta-500" />
+            </div>
+            <select data-idx="${idx}" data-field="paidBy"
+              class="exp-input px-2 py-1 rounded-md bg-paper-100 border border-paper-300 text-xs font-bold text-sumi-800 focus:outline-none">
+              ${memberOpts}
+            </select>
+            <button type="button" data-idx="${idx}" class="exp-del hidden sm:flex w-6 h-6 rounded hover:bg-terracotta-100 text-sumi-400 hover:text-terracotta-600 text-xs items-center justify-center shrink-0">✕</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('.exp-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          state.expenses[idx][field] = field === 'amount' ? Number(e.target.value) : e.target.value;
+          updateSettlementSummaryDOM();
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('.exp-del').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.expenses.splice(Number(btn.dataset.idx), 1);
+          renderExpenseEditorList();
+          updateSettlementSummaryDOM();
+          renderAll();
+        });
+      });
+    }
+
+    function updateSettlementSummaryDOM() {
+      const calc = calculateBudgetAndSettlement();
+      document.getElementById('summaryTotalYen').textContent = formatYen(calc.totalAll);
+      document.getElementById('summaryPerPersonYen').textContent = `${formatYen(calc.perPersonAll)} / 人 (${calc.members.length}名)`;
+
+      const listEl = document.getElementById('settlementPreviewList');
+      if (calc.transfers.length === 0) {
+        listEl.innerHTML = `<div class="text-sumi-600 text-[11px]">現在、メンバー間の立替差額はありません（全員イーブン、または予算のみの状態です）。</div>`;
+      } else {
+        listEl.innerHTML = calc.transfers.map(t => `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-md bg-sage-100/70 border border-sage-500/20">
+            <span><b>${escapeHtml(t.from)}</b> → <b>${escapeHtml(t.to)}</b> へ送金</span>
+            <span class="font-bold text-sumi-900">${formatYen(t.amount)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderThemeButtons() {
+      const freeGrid = document.getElementById('freeThemeGrid');
+      const plusGrid = document.getElementById('plusThemeGrid');
+      freeGrid.innerHTML = '';
+      plusGrid.innerHTML = '';
+
+      PAPER_THEMES.forEach(th => {
+        const isSelected = state.themeId === th.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 ${
+          isSelected
+            ? 'border-terracotta-500 bg-terracotta-100/40 shadow-xs'
+            : 'border-paper-300 bg-paper-50 hover:bg-paper-100'
+        }`;
+
+        const swatchAccent = th.id === 'oshi-pastel' ? state.oshiColor : th.accent;
+        const badgeHtml = th.isPlus && !state.hasPass
+          ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-paper-200 text-terracotta-600 border border-paper-300 shrink-0">PRO限定</span>`
+          : (isSelected ? `<span class="text-xs font-bold text-terracotta-600 shrink-0">選択中</span>` : '');
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg border border-black/15 shrink-0 flex items-center justify-center shadow-2xs" style="background:${th.bg};">
+              <span class="w-3.5 h-3.5 rounded-full" style="background:${swatchAccent};"></span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-sumi-900 truncate">${th.name}</div>
+              <div class="text-[11px] text-sumi-600 truncate">${th.desc}</div>
+            </div>
+          </div>
+          ${badgeHtml}
+        `;
+
+        btn.addEventListener('click', () => {
+          state.themeId = th.id;
+          document.getElementById('oshiColorWrap').classList.toggle('hidden', th.id !== 'oshi-pastel');
+          renderThemeButtons();
+          renderAll();
+        });
+
+        if (th.isPlus) plusGrid.appendChild(btn);
+        else freeGrid.appendChild(btn);
+      });
+
+      document.getElementById('oshiColorWrap').classList.toggle('hidden', state.themeId !== 'oshi-pastel');
+    }
+
+    function getActiveTheme() {
+      const base = PAPER_THEMES.find(t => t.id === state.themeId) || PAPER_THEMES[0];
+      if (base.id === 'oshi-pastel') {
+        return {
+          ...base,
+          accent: state.oshiColor,
+          accentSoft: hexToRgba(state.oshiColor, 0.14)
+        };
+      }
+      return base;
+    }
+
+    function renderAll(forExport = false) {
+      if (!forExport) saveStateToLocal();
+      updateExportButtonState();
+
+      const theme = getActiveTheme();
+      if (state.format === 'lockscreen') {
+        canvas.width = 1080;
+        canvas.height = 1920;
+        document.getElementById('canvasSizeTag').textContent = '1080 × 1920 px (スマホ壁紙)';
+        renderLockScreenCanvas(ctx, 1080, 1920, theme, forExport);
+      } else if (state.format === 'ticket') {
+        canvas.width = 1080;
+        canvas.height = 1350;
+        document.getElementById('canvasSizeTag').textContent = '1080 × 1350 px (LINE / SNSカード)';
+        renderBoardingTicketCanvas(ctx, 1080, 1350, theme);
+      } else {
+        canvas.width = 1080;
+        canvas.height = 1600;
+        document.getElementById('canvasSizeTag').textContent = '1080 × 1600 px (立替精算レシート)';
+        renderThermalReceiptCanvas(ctx, 1080, 1600, theme);
+      }
+    }
+
+    function renderLockScreenCanvas(c, W, H, th, forExport) {
+      c.save();
+      drawPaperTextureBackground(c, W, H, th);
+
+      const topY = Number(state.clockMargin);
+      const padX = 74;
+      const cardW = W - padX * 2;
+      const bottomSafeH = 210;
+      const cardH = H - topY - bottomSafeH;
+
+      c.save();
+      c.shadowColor = 'rgba(20, 18, 15, 0.14)';
+      c.shadowBlur = 34;
+      c.shadowOffsetY = 12;
+      c.fillStyle = th.cardBg;
+      roundRect(c, padX, topY, cardW, cardH, 26);
+      c.fill();
+      c.restore();
+
+      c.strokeStyle = th.line;
+      c.lineWidth = 2;
+      roundRect(c, padX, topY, cardW, cardH, 26);
+      c.stroke();
+
+      let curY = topY + 46;
+      const innerX = padX + 46;
+      const innerW = cardW - 92;
+
+      c.fillStyle = th.accent;
+      c.font = '700 22px "JetBrains Mono", monospace';
+      c.textAlign = 'left';
+      c.textBaseline = 'top';
+      const dateStr = `${state.date || 'SCHEDULE'}  /  DAY 0${state.activeDay}`;
+      c.fillText(dateStr, innerX, curY);
+
+      drawPostageStamp(c, padX + cardW - 122, topY + 34, th);
+
+      curY += 38;
+      const titleFont = th.useSerifTitle
+        ? '800 40px "Shippori Mincho", serif'
+        : '900 40px "Zen Kaku Gothic New", sans-serif';
+      c.font = titleFont;
+      c.fillStyle = th.ink;
+      const titleLines = wrapJapaneseText(c, state.title || 'お出かけのしおり', innerW - 95);
+      titleLines.slice(0, 2).forEach(line => {
+        c.fillText(line, innerX, curY);
+        curY += 52;
+      });
+
+      if (state.note.trim()) {
+        curY += 4;
+        c.fillStyle = th.accentSoft;
+        roundRect(c, innerX, curY, innerW, 46, 10);
+        c.fill();
+        c.fillStyle = th.accent;
+        c.font = '700 21px "Zen Kaku Gothic New", sans-serif';
+        c.fillText(`MEMO: ${state.note.trim()}`, innerX + 18, curY + 11);
+        curY += 64;
+      } else {
+        curY += 16;
+      }
+
+      drawDashedLine(c, padX + 24, curY, padX + cardW - 24, curY, th.line);
+      curY += 32;
+
+      const items = state.days[state.activeDay] || [];
+      const packingItems = parsePackingItems();
+      const packingReserve = packingItems.length > 0 ? 155 : 40;
+      const availTimelineH = (topY + cardH - packingReserve) - curY;
+      const count = Math.max(1, items.length);
+      const stepH = Math.min(126, Math.max(76, Math.floor(availTimelineH / count)));
+      const compact = stepH < 94;
+
+      const timeColW = 118;
+      const railX = innerX + timeColW + 16;
+
+      if (items.length > 1) {
+        c.strokeStyle = th.line;
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.moveTo(railX, curY + 16);
+        c.lineTo(railX, curY + stepH * (items.length - 1) + 16);
+        c.stroke();
+      }
+
+      items.slice(0, 9).forEach((it, idx) => {
+        const iy = curY + idx * stepH;
+
+        c.font = `700 ${compact ? 25 : 28}px "JetBrains Mono", monospace`;
+        c.fillStyle = th.ink;
+        c.textAlign = 'left';
+        c.fillText(it.time || '--:--', innerX, iy);
+
+        drawCategoryNode(c, railX, iy + 15, it.cat, th);
+
+        const textX = railX + 32;
+        let maxTitleW = innerW - (textX - innerX);
+
+        if (it.badge && it.badge.trim()) {
+          const bTxt = it.badge.trim();
+          c.font = '700 18px "Zen Kaku Gothic New", sans-serif';
+          const bw = c.measureText(bTxt).width + 24;
+          const bx = innerX + innerW - bw;
+          c.fillStyle = th.accent;
+          roundRect(c, bx, iy + 1, bw, 30, 8);
+          c.fill();
+          c.fillStyle = th.id === 'park-twilight' ? '#131826' : '#FFFFFF';
+          c.textAlign = 'center';
+          c.fillText(bTxt, bx + bw / 2, iy + 5);
+          c.textAlign = 'left';
+          maxTitleW -= (bw + 14);
+        }
+
+        c.font = `700 ${compact ? 25 : 28}px "Zen Kaku Gothic New", sans-serif`;
+        c.fillStyle = th.ink;
+        c.fillText(truncateText(c, it.title || '予定項目', maxTitleW), textX, iy - 1);
+
+        if (it.memo && it.memo.trim()) {
+          c.font = `500 ${compact ? 19 : 21}px "Zen Kaku Gothic New", sans-serif`;
+          c.fillStyle = th.subInk;
+          c.fillText(truncateText(c, it.memo.trim(), innerW - (textX - innerX)), textX, iy + (compact ? 31 : 36));
+        }
+      });
+
+      if (packingItems.length > 0) {
+        const packTop = topY + cardH - 146;
+        drawDashedLine(c, padX + 24, packTop, padX + cardW - 24, packTop, th.line);
+
+        c.font = '700 19px "JetBrains Mono", monospace';
+        c.fillStyle = th.accent;
+        c.textAlign = 'left';
+        c.fillText('CHECKLIST', innerX, packTop + 18);
+
+        c.font = '500 21px "Zen Kaku Gothic New", sans-serif';
+        c.fillStyle = th.ink;
+        const cols = 2;
+        const colW = innerW / cols;
+        packingItems.slice(0, 4).forEach((p, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const px = innerX + col * colW;
+          const py = packTop + 48 + row * 38;
+
+          c.strokeStyle = th.accent;
+          c.lineWidth = 2;
+          roundRect(c, px, py + 3, 20, 20, 4);
+          c.stroke();
+
+          c.fillText(truncateText(c, p, colW - 38), px + 30, py);
+        });
+      }
+
+      drawColophon(c, W / 2, topY + cardH + 26, th);
+
+      if (!forExport && state.showClockGuide) {
+        drawSmartphoneLockScreenGuide(c, W, H, topY);
+      }
+
+      c.restore();
+    }
+
+    function drawSmartphoneLockScreenGuide(c, W, H, marginY) {
+      c.save();
+      c.fillStyle = 'rgba(200, 90, 50, 0.09)';
+      c.fillRect(0, 0, W, marginY);
+
+      c.strokeStyle = 'rgba(200, 90, 50, 0.55)';
+      c.setLineDash([10, 8]);
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(0, marginY);
+      c.lineTo(W, marginY);
+      c.stroke();
+      c.setLineDash([]);
+
+      c.fillStyle = '#C85A32';
+      roundRect(c, W - 340, marginY - 36, 310, 30, 6);
+      c.fill();
+      c.fillStyle = '#FFFFFF';
+      c.font = '700 16px "Zen Kaku Gothic New", sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('▲ ここまでスマホの時計エリア（保存時非表示）', W - 185, marginY - 21);
+
+      c.fillStyle = 'rgba(120, 115, 108, 0.35)';
+      c.font = '600 32px "Zen Kaku Gothic New", sans-serif';
+      c.fillText('12月19日 土曜日', W / 2, 135);
+      c.font = '700 158px "JetBrains Mono", monospace';
+      c.fillText('09:41', W / 2, 255);
+
+      const btnY = H - 115;
+      [135, W - 135].forEach(cx => {
+        c.beginPath();
+        c.arc(cx, btnY, 42, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(120, 115, 108, 0.22)';
+        c.fill();
+      });
+      roundRect(c, W / 2 - 175, H - 34, 350, 11, 999);
+      c.fillStyle = 'rgba(120, 115, 108, 0.32)';
+      c.fill();
+
+      c.restore();
+    }
+
+    function renderBoardingTicketCanvas(c, W, H, th) {
+      c.save();
+      drawPaperTextureBackground(c, W, H, th);
+
+      const padX = 68;
+      const padY = 66;
+      const ticketW = W - padX * 2;
+      const ticketH = H - padY * 2 - 36;
+      const stubY = padY + ticketH - 250;
+
+      c.save();
+      c.shadowColor = 'rgba(20, 18, 15, 0.16)';
+      c.shadowBlur = 38;
+      c.shadowOffsetY = 14;
+      drawNotchedTicketPath(c, padX, padY, ticketW, ticketH, 28, stubY, 22);
+      c.fillStyle = th.cardBg;
+      c.fill();
+      c.restore();
+
+      drawNotchedTicketPath(c, padX, padY, ticketW, ticketH, 28, stubY, 22);
+      c.strokeStyle = th.line;
+      c.lineWidth = 2.5;
+      c.stroke();
+
+      c.save();
+      drawNotchedTicketPath(c, padX, padY, ticketW, ticketH, 28, stubY, 22);
+      c.clip();
+      c.fillStyle = th.accent;
+      c.fillRect(padX, padY, ticketW, 88);
+
+      c.fillStyle = th.id === 'park-twilight' ? '#131826' : '#FFFFFF';
+      c.font = '700 23px "JetBrains Mono", monospace';
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      c.fillText(`BOARDING & ITINERARY PASS  //  DAY 0${state.activeDay}`, padX + 44, padY + 44);
+
+      c.textAlign = 'right';
+      c.fillText(state.date || '2026 TRIP', padX + ticketW - 44, padY + 44);
+      c.restore();
+
+      const innerX = padX + 48;
+      const innerW = ticketW - 96;
+      let curY = padY + 122;
+
+      c.textAlign = 'left';
+      c.textBaseline = 'top';
+      c.font = th.useSerifTitle
+        ? '800 44px "Shippori Mincho", serif'
+        : '900 44px "Zen Kaku Gothic New", sans-serif';
+      c.fillStyle = th.ink;
+      const tLines = wrapJapaneseText(c, state.title || '旅のしおり', innerW);
+      tLines.slice(0, 2).forEach(l => {
+        c.fillText(l, innerX, curY);
+        curY += 56;
+      });
+
+      const calc = calculateBudgetAndSettlement();
+      curY += 10;
+      c.strokeStyle = th.line;
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(innerX, curY);
+      c.lineTo(innerX + innerW, curY);
+      c.stroke();
+
+      const metaY = curY + 16;
+      const col1 = innerX;
+      const col2 = innerX + innerW * 0.42;
+      const col3 = innerX + innerW * 0.76;
+
+      drawTicketMetaCell(c, col1, metaY, 'COMPANIONS', truncateText(c, calc.members.join('・'), innerW * 0.39), th);
+      drawTicketMetaCell(c, col2, metaY, 'NOTE / DRESS', truncateText(c, state.note || '楽しむ準備万端！', innerW * 0.31), th);
+      drawTicketMetaCell(c, col3, metaY, 'EST. BUDGET', `${formatYen(calc.perPersonAll)} / 人`, th, true);
+
+      curY = metaY + 74;
+      c.beginPath();
+      c.moveTo(innerX, curY);
+      c.lineTo(innerX + innerW, curY);
+      c.stroke();
+      curY += 28;
+
+      const items = state.days[state.activeDay] || [];
+      const availH = (stubY - 24) - curY;
+      const stepH = Math.min(102, Math.max(66, Math.floor(availH / Math.max(1, items.length))));
+      const compact = stepH < 80;
+
+      items.slice(0, 8).forEach((it, idx) => {
+        const iy = curY + idx * stepH;
+
+        c.font = `700 ${compact ? 24 : 27}px "JetBrains Mono", monospace`;
+        c.fillStyle = th.accent;
+        c.fillText(it.time || '--:--', innerX, iy);
+
+        drawCategoryNode(c, innerX + 122, iy + 15, it.cat, th);
+
+        const tx = innerX + 154;
+        let maxW = innerW - 154;
+
+        if (it.badge && it.badge.trim()) {
+          const bt = it.badge.trim();
+          c.font = '700 17px "Zen Kaku Gothic New", sans-serif';
+          const bw = c.measureText(bt).width + 22;
+          const bx = innerX + innerW - bw;
+          c.fillStyle = th.accentSoft;
+          roundRect(c, bx, iy + 1, bw, 28, 6);
+          c.fill();
+          c.fillStyle = th.accent;
+          c.textAlign = 'center';
+          c.fillText(bt, bx + bw / 2, iy + 5);
+          c.textAlign = 'left';
+          maxW -= (bw + 12);
+        }
+
+        c.font = `700 ${compact ? 24 : 27}px "Zen Kaku Gothic New", sans-serif`;
+        c.fillStyle = th.ink;
+        c.fillText(truncateText(c, it.title || '', maxW), tx, iy - 1);
+
+        if (it.memo && it.memo.trim() && !compact) {
+          c.font = '500 19px "Zen Kaku Gothic New", sans-serif';
+          c.fillStyle = th.subInk;
+          c.fillText(truncateText(c, it.memo.trim(), innerW - 154), tx, iy + 33);
+        }
+      });
+
+      drawDashedLine(c, padX + 26, stubY, padX + ticketW - 26, stubY, th.line, [10, 8], 2.5);
+
+      const packItems = parsePackingItems();
+      c.textAlign = 'left';
+      c.font = '700 19px "JetBrains Mono", monospace';
+      c.fillStyle = th.accent;
+      c.fillText('MUST-BRING ITEMS & REMINDERS', innerX, stubY + 26);
+
+      c.font = '600 22px "Zen Kaku Gothic New", sans-serif';
+      c.fillStyle = th.ink;
+      const packText = packItems.length > 0 ? packItems.map(p => `□ ${p}`).join('   ') : '□ チケット確認   □ モバイルバッテリー   □ 楽しむ気持ち';
+      const pLines = wrapJapaneseText(c, packText, innerW - 240);
+      pLines.slice(0, 2).forEach((l, i) => {
+        c.fillText(l, innerX, stubY + 62 + i * 36);
+      });
+
+      drawVectorBarcode(c, padX + ticketW - 248, stubY + 38, 200, 128, th);
+
+      drawColophon(c, W / 2, padY + ticketH + 20, th);
+      c.restore();
+    }
+
+    function drawTicketMetaCell(c, x, y, label, val, th, highlight = false) {
+      c.font = '700 15px "JetBrains Mono", monospace';
+      c.fillStyle = th.subInk;
+      c.textAlign = 'left';
+      c.fillText(label, x, y);
+
+      c.font = highlight ? '700 24px "JetBrains Mono", monospace' : '700 22px "Zen Kaku Gothic New", sans-serif';
+      c.fillStyle = highlight ? th.accent : th.ink;
+      c.fillText(val, x, y + 24);
+    }
+
+    function renderThermalReceiptCanvas(c, W, H, th) {
+      c.save();
+      drawPaperTextureBackground(c, W, H, th);
+
+      const rx = 110;
+      const ry = 74;
+      const rw = W - rx * 2;
+      const rh = H - ry * 2 - 34;
+
+      c.save();
+      c.shadowColor = 'rgba(20, 18, 15, 0.18)';
+      c.shadowBlur = 40;
+      c.shadowOffsetY = 16;
+      drawZigzagReceiptPath(c, rx, ry, rw, rh, 18);
+      c.fillStyle = th.cardBg;
+      c.fill();
+      c.restore();
+
+      drawZigzagReceiptPath(c, rx, ry, rw, rh, 18);
+      c.strokeStyle = th.line;
+      c.lineWidth = 2;
+      c.stroke();
+
+      const ix = rx + 64;
+      const iw = rw - 128;
+      let curY = ry + 62;
+
+      c.textAlign = 'center';
+      c.textBaseline = 'top';
+      c.font = '700 20px "JetBrains Mono", monospace';
+      c.fillStyle = th.subInk;
+      c.fillText('*** TRAVEL EXPENSE & SPLIT RECEIPT ***', W / 2, curY);
+      curY += 36;
+
+      c.font = th.useSerifTitle
+        ? '800 42px "Shippori Mincho", serif'
+        : '900 42px "Zen Kaku Gothic New", sans-serif';
+      c.fillStyle = th.ink;
+      const titleLines = wrapJapaneseText(c, state.title || '旅の予算・精算レシート', iw);
+      titleLines.slice(0, 2).forEach(line => {
+        c.fillText(line, W / 2, curY);
+        curY += 52;
+      });
+
+      curY += 8;
+      const calc = calculateBudgetAndSettlement();
+      c.font = '500 20px "JetBrains Mono", monospace';
+      c.fillStyle = th.subInk;
+      c.fillText(`DATE: ${state.date || '----.--.--'}   MEMBERS: ${calc.members.length} (${calc.members.join(' / ')})`, W / 2, curY);
+      curY += 42;
+
+      drawDashedLine(c, ix, curY, ix + iw, curY, th.ink, [6, 6], 2);
+      drawDashedLine(c, ix, curY + 7, ix + iw, curY + 7, th.ink, [6, 6], 2);
+      curY += 28;
+
+      c.textAlign = 'left';
+      c.font = '700 19px "JetBrains Mono", monospace';
+      c.fillStyle = th.subInk;
+      c.fillText('ITEM / PAID BY', ix, curY);
+      c.textAlign = 'right';
+      c.fillText('AMOUNT (JPY)', ix + iw, curY);
+      curY += 34;
+      drawDashedLine(c, ix, curY, ix + iw, curY, th.line);
+      curY += 22;
+
+      const maxItems = 8;
+      const exList = state.expenses.slice(0, maxItems);
+      const rowH = exList.length > 6 ? 68 : 78;
+
+      if (exList.length === 0) {
+        c.textAlign = 'center';
+        c.font = '500 22px "Zen Kaku Gothic New", sans-serif';
+        c.fillStyle = th.subInk;
+        c.fillText('明細項目がまだ入力されていません', W / 2, curY + 30);
+        curY += 110;
+      } else {
+        exList.forEach((ex, i) => {
+          const y = curY + i * rowH;
+          const isBudget = ex.paidBy === '__BUDGET__' || !calc.members.includes(ex.paidBy);
+          const tag = isBudget ? '[当日予算]' : `[立替: ${ex.paidBy}]`;
+
+          c.textAlign = 'left';
+          c.font = '700 25px "Zen Kaku Gothic New", sans-serif';
+          c.fillStyle = th.ink;
+          c.fillText(truncateText(c, ex.title || '項目', iw - 220), ix, y);
+
+          c.font = '600 18px "Zen Kaku Gothic New", sans-serif';
+          c.fillStyle = isBudget ? th.subInk : th.accent;
+          c.fillText(tag, ix, y + 32);
+
+          c.textAlign = 'right';
+          c.font = '700 27px "JetBrains Mono", monospace';
+          c.fillStyle = th.ink;
+          c.fillText(formatYen(ex.amount || 0), ix + iw, y + 6);
+        });
+        curY += exList.length * rowH + 12;
+      }
+
+      drawDashedLine(c, ix, curY, ix + iw, curY, th.ink, [6, 6], 2);
+      curY += 24;
+
+      c.font = '600 21px "Zen Kaku Gothic New", sans-serif';
+      c.fillStyle = th.subInk;
+      c.textAlign = 'left';
+      c.fillText('立替済み合計', ix, curY);
+      c.textAlign = 'right';
+      c.font = '600 22px "JetBrains Mono", monospace';
+      c.fillText(formatYen(calc.totalPaidAlready), ix + iw, curY);
+      curY += 34;
+
+      c.font = '600 21px "Zen Kaku Gothic New", sans-serif';
+      c.textAlign = 'left';
+      c.fillText('当日これから払う予算', ix, curY);
+      c.textAlign = 'right';
+      c.font = '600 22px "JetBrains Mono", monospace';
+      c.fillText(formatYen(calc.totalUpcomingBudget), ix + iw, curY);
+      curY += 42;
+
+      c.fillStyle = th.accentSoft;
+      roundRect(c, ix - 14, curY - 10, iw + 28, 108, 14);
+      c.fill();
+
+      c.textAlign = 'left';
+      c.font = '900 28px "Zen Kaku Gothic New", sans-serif';
+      c.fillStyle = th.ink;
+      c.fillText('TOTAL（旅の総額）', ix + 6, curY + 4);
+      c.textAlign = 'right';
+      c.font = '700 38px "JetBrains Mono", monospace';
+      c.fillText(formatYen(calc.totalAll), ix + iw - 6, curY - 2);
+
+      c.textAlign = 'left';
+      c.font = '700 22px "Zen Kaku Gothic New", sans-serif';
+      c.fillStyle = th.accent;
+      c.fillText(`1人あたり実質負担（${calc.members.length}名割）`, ix + 6, curY + 54);
+      c.textAlign = 'right';
+      c.font = '700 30px "JetBrains Mono", monospace';
+      c.fillText(`${formatYen(calc.perPersonAll)} / 人`, ix + iw - 6, curY + 50);
+
+      curY += 126;
+
+      c.textAlign = 'left';
+      c.font = '700 20px "JetBrains Mono", monospace';
+      c.fillStyle = th.accent;
+      c.fillText('SETTLEMENT // 立替分の精算ルート（これだけで全員チャラ！）', ix, curY);
+      curY += 36;
+
+      if (calc.transfers.length === 0) {
+        c.font = '600 22px "Zen Kaku Gothic New", sans-serif';
+        c.fillStyle = th.subInk;
+        c.fillText('✓ 現在メンバー間の立替精算はありません（全員イーブン）', ix, curY + 6);
+        curY += 54;
+      } else {
+        calc.transfers.slice(0, 5).forEach((tr, idx) => {
+          const ty = curY + idx * 52;
+          c.fillStyle = th.ink;
+          c.font = '700 25px "Zen Kaku Gothic New", sans-serif';
+          c.textAlign = 'left';
+          c.fillText(`${tr.from}  →  ${tr.to} へ`, ix + 8, ty);
+
+          c.textAlign = 'right';
+          c.font = '700 28px "JetBrains Mono", monospace';
+          c.fillStyle = th.accent;
+          c.fillText(formatYen(tr.amount), ix + iw - 8, ty - 2);
+
+          drawDashedLine(c, ix, ty + 40, ix + iw, ty + 40, th.line);
+        });
+      }
+
+      const bottomBarY = ry + rh - 148;
+      drawVectorBarcode(c, W / 2 - 170, bottomBarY, 340, 62, th, false);
+      c.textAlign = 'center';
+      c.font = '600 18px "JetBrains Mono", monospace';
+      c.fillStyle = th.subInk;
+      c.fillText('HAVE A WONDERFUL JOURNEY!  -  KEEP THIS RECEIPT', W / 2, bottomBarY + 76);
+
+      drawCircularStamp(c, rx + rw - 155, ry + rh - 185, th);
+      drawColophon(c, W / 2, ry + rh + 18, th);
+      c.restore();
+    }
+
+    function drawPaperTextureBackground(c, W, H, th) {
+      c.fillStyle = th.bg;
+      c.fillRect(0, 0, W, H);
+
+      if (th.gridPaper) {
+        c.save();
+        c.strokeStyle = th.line;
+        c.lineWidth = 1;
+        const step = 36;
+        for (let x = 0; x < W; x += step) {
+          c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
+        }
+        for (let y = 0; y < H; y += step) {
+          c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+        }
+        c.restore();
+      }
+
+      c.save();
+      c.fillStyle = th.id === 'park-twilight' ? 'rgba(255,255,255,0.025)' : 'rgba(35,30,25,0.025)';
+      for (let i = 0; i < 380; i++) {
+        const px = ((i * 7919) % W);
+        const py = ((i * 6271) % H);
+        c.fillRect(px, py, 2, 2);
+      }
+      c.restore();
+    }
+
+    function drawCategoryNode(c, cx, cy, catKey, th) {
+      c.save();
+      c.beginPath();
+      c.arc(cx, cy, 13, 0, Math.PI * 2);
+      c.fillStyle = catKey === 'pass' ? th.accent : th.cardBg;
+      c.fill();
+      c.lineWidth = 2.5;
+      c.strokeStyle = th.accent;
+      c.stroke();
+
+      c.fillStyle = catKey === 'pass' ? (th.id === 'park-twilight' ? '#131826' : '#FFFFFF') : th.accent;
+      c.beginPath();
+      if (catKey === 'pass') {
+        c.moveTo(cx, cy - 6);
+        c.lineTo(cx + 5, cy);
+        c.lineTo(cx, cy + 6);
+        c.lineTo(cx - 5, cy);
+        c.closePath();
+        c.fill();
+      } else {
+        c.arc(cx, cy, 4.5, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+    }
+
+    function drawPostageStamp(c, x, y, th) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(0.06);
+      c.strokeStyle = th.accent;
+      c.lineWidth = 2;
+      c.setLineDash([4, 3]);
+      roundRect(c, 0, 0, 74, 86, 6);
+      c.stroke();
+      c.setLineDash([]);
+
+      c.strokeStyle = th.accent;
+      c.lineWidth = 1.2;
+      roundRect(c, 7, 7, 60, 72, 3);
+      c.stroke();
+
+      c.fillStyle = th.accent;
+      c.font = '700 13px "JetBrains Mono", monospace';
+      c.textAlign = 'center';
+      c.textBaseline = 'top';
+      c.fillText('TRIP', 37, 17);
+      c.font = '800 22px "Shippori Mincho", serif';
+      c.fillText('旅路', 37, 36);
+      c.font = '600 11px "JetBrains Mono", monospace';
+      c.fillText(`0${state.activeDay}`, 37, 62);
+      c.restore();
+    }
+
+    function drawCircularStamp(c, cx, cy, th) {
+      c.save();
+      c.translate(cx, cy);
+      c.rotate(-0.16);
+      c.globalAlpha = 0.78;
+      c.strokeStyle = th.accent;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.arc(0, 0, 54, 0, Math.PI * 2);
+      c.stroke();
+
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.arc(0, 0, 46, 0, Math.PI * 2);
+      c.stroke();
+
+      c.beginPath();
+      c.moveTo(-45, -14); c.lineTo(45, -14);
+      c.moveTo(-45, 16);  c.lineTo(45, 16);
+      c.stroke();
+
+      c.fillStyle = th.accent;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.font = '700 13px "JetBrains Mono", monospace';
+      c.fillText('CHECKED', 0, -27);
+      c.font = '800 20px "Shippori Mincho", serif';
+      c.fillText('精算手帖', 0, 1);
+      c.font = '700 12px "JetBrains Mono", monospace';
+      c.fillText('OK', 0, 29);
+      c.restore();
+    }
+
+    function drawVectorBarcode(c, x, y, w, h, th, showCode = true) {
+      c.save();
+      c.fillStyle = th.ink;
+      const pattern = [3, 1, 2, 1, 4, 2, 1, 1, 3, 2, 1, 4, 1, 2, 2, 1, 3, 1, 2, 3, 1, 1, 4, 2, 1, 3];
+      const totalUnits = pattern.reduce((a, b) => a + b, 0) + pattern.length * 1.5;
+      const unitW = w / totalUnits;
+      const barH = showCode ? h - 26 : h;
+
+      let curX = x;
+      pattern.forEach((u, idx) => {
+        const bw = u * unitW;
+        if (idx % 2 === 0) {
+          c.fillRect(curX, y, bw, barH);
+        }
+        curX += bw + unitW * 1.2;
+      });
+
+      if (showCode) {
+        c.font = '600 15px "JetBrains Mono", monospace';
+        c.fillStyle = th.subInk;
+        c.textAlign = 'center';
+        c.textBaseline = 'top';
+        c.fillText(`MS-${state.activeDay}08-PASS`, x + w / 2, y + barH + 7);
+      }
+      c.restore();
+    }
+
+    function drawNotchedTicketPath(c, x, y, w, h, r, notchY, notchR) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, notchY - notchR);
+      c.arc(x + w, notchY, notchR, -Math.PI / 2, Math.PI / 2, true);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, notchY + notchR);
+      c.arc(x, notchY, notchR, Math.PI / 2, -Math.PI / 2, true);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function drawZigzagReceiptPath(c, x, y, w, h, toothW) {
+      const steps = Math.floor(w / toothW);
+      const actualTooth = w / steps;
+      const depth = 11;
+
+      c.beginPath();
+      c.moveTo(x, y + depth);
+      for (let i = 0; i < steps; i++) {
+        const mx = x + i * actualTooth + actualTooth / 2;
+        const nx = x + (i + 1) * actualTooth;
+        c.lineTo(mx, y);
+        c.lineTo(nx, y + depth);
+      }
+      c.lineTo(x + w, y + h - depth);
+      for (let i = steps; i > 0; i--) {
+        const mx = x + i * actualTooth - actualTooth / 2;
+        const nx = x + (i - 1) * actualTooth;
+        c.lineTo(mx, y + h);
+        c.lineTo(nx, y + h - depth);
+      }
+      c.closePath();
+    }
+
+    function drawColophon(c, centerX, y, th) {
+      let txt = '';
+      if (!state.hasPass) {
+        txt = 'printed by michishirube';
+      } else {
+        if (!state.showCustomColophon || !state.customColophon.trim()) return;
+        txt = state.customColophon.trim();
+      }
+      c.save();
+      c.font = '600 17px "JetBrains Mono", "Zen Kaku Gothic New", monospace';
+      c.fillStyle = th.subInk;
+      c.textAlign = 'center';
+      c.textBaseline = 'top';
+      c.fillText(txt, centerX, y);
+      c.restore();
+    }
+
+    function isUsingPlusFeatures() {
+      const th = PAPER_THEMES.find(t => t.id === state.themeId);
+      const plusThemeActive = th && th.isPlus;
+      const day2Active = state.activeDay === 2;
+      return plusThemeActive || day2Active;
+    }
+
+    function updateExportButtonState() {
+      const locked = !state.hasPass && isUsingPlusFeatures();
+      const label = document.getElementById('mainSaveBtnLabel');
+      if (locked) {
+        label.textContent = 'PROパスを解除して保存';
+      } else {
+        label.textContent = '高画質PNGを保存する';
+      }
+    }
+
+    function updatePassUI() {
+      const badge = document.getElementById('passStatusBadge');
+      const openBtn = document.getElementById('openPassModalBtn');
+      const freeBox = document.getElementById('freeColophonBox');
+      const plusBox = document.getElementById('plusColophonBox');
+      const colTag = document.getElementById('colophonTag');
+      const day2Lock = document.getElementById('day2LockMark');
+
+      if (state.hasPass) {
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        openBtn.classList.add('hidden');
+        freeBox.classList.add('hidden');
+        plusBox.classList.remove('hidden');
+        colTag.textContent = 'PROパス: 自由刻印・消去可';
+        colTag.className = 'text-[10px] px-2 py-0.5 rounded bg-sage-100 text-sage-600 font-mono font-bold';
+        if (day2Lock) day2Lock.classList.add('hidden');
+      }
+      renderThemeButtons();
+      updateExportButtonState();
+    }
+
+    function verifyPassCode(inputStr) {
+      const clean = inputStr.trim().toUpperCase();
+      if (!clean) return false;
+      return VALID_PASSCODES.includes(clean);
+    }
+
+    function generateLinePlainText() {
+      const calc = calculateBudgetAndSettlement();
+      const items = state.days[state.activeDay] || [];
+      const lines = [];
+      lines.push(`【${state.title || 'お出かけのしおり'}】`);
+      lines.push(`日程: ${state.date} (DAY ${state.activeDay})`);
+      if (state.note) lines.push(`メモ: ${state.note}`);
+      lines.push('----------------');
+      items.forEach(it => {
+        const b = it.badge ? ` [${it.badge}]` : '';
+        lines.push(`${it.time} ${it.title}${b}`);
+        if (it.memo) lines.push(`  └ ${it.memo}`);
+      });
+
+      const packs = parsePackingItems();
+      if (packs.length > 0) {
+        lines.push('----------------');
+        lines.push(`持ち物: ${packs.join(' / ')}`);
+      }
+
+      if (state.expenses.length > 0) {
+        lines.push('----------------');
+        lines.push(`合計予算: ${formatYen(calc.totalAll)}（1人あたり ${formatYen(calc.perPersonAll)}）`);
+        if (calc.transfers.length > 0) {
+          lines.push('【立替精算ルート】');
+          calc.transfers.forEach(t => {
+            lines.push(`・${t.from} → ${t.to} へ ${formatYen(t.amount)}`);
+          });
+        }
+      }
+      return lines.join('\n');
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    function tryRestoreFromUrlHash() {
+      if (!location.hash.startsWith('#plan=')) return false;
+      try {
+        const b64 = decodeURIComponent(location.hash.slice(6));
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const data = JSON.parse(jsonStr);
+        if (data && data.title !== undefined) {
+          state = { ...state, ...data, hasPass: state.hasPass };
+          return true;
+        }
+      } catch {
+        return false;
+      }
+      return false;
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.sample-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sample-btn').forEach(b => {
+            b.className = 'sample-btn shrink-0 px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-medium bg-paper-50 hover:bg-paper-200 text-sumi-800 border border-paper-300 transition';
+          });
+          btn.className = 'sample-btn shrink-0 px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-sumi-900 text-paper-50 transition';
+          applySampleTemplate(btn.dataset.sample, true);
+        });
+      });
+
+      document.getElementById('resetDataBtn').addEventListener('click', () => {
+        if (confirm('現在入力している予定や金額をリセットして、初期状態に戻しますか？')) {
+          localStorage.removeItem(STORAGE_STATE_KEY);
+          history.replaceState(null, '', location.pathname);
+          applySampleTemplate('park', false);
+          showToast('入力内容をリセットしました');
+        }
+      });
+
+      document.querySelectorAll('.etab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.etab-btn').forEach(b => {
+            b.className = 'etab-btn py-2 px-1.5 rounded-md text-[11px] sm:text-xs font-bold text-sumi-600 hover:text-sumi-900 whitespace-nowrap transition';
+          });
+          btn.className = 'etab-btn py-2 px-1.5 rounded-md text-[11px] sm:text-xs font-bold bg-paper-50 text-sumi-900 shadow-sm border border-paper-300/80 whitespace-nowrap transition';
+
+          document.querySelectorAll('.etab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(btn.dataset.etab).classList.remove('hidden');
+        });
+      });
+
+      document.querySelectorAll('.fmt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setFormatMode(btn.dataset.format);
+        });
+      });
+
+      document.getElementById('jumpToReceiptModeBtn').addEventListener('click', () => {
+        setFormatMode('receipt');
+        if (window.innerWidth < 1024) switchMobilePane('preview');
+      });
+
+      document.querySelectorAll('.day-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeDay = Number(btn.dataset.day);
+          if (!state.days[state.activeDay]) state.days[state.activeDay] = [];
+          syncFormFromState();
+          renderAll();
+          if (state.activeDay === 2 && !state.hasPass) {
+            showToast('DAY 2のプレビュー中です（画像の保存にはPROパスが必要です）');
+          }
+        });
+      });
+
+      document.getElementById('tripTitleInput').addEventListener('input', (e) => {
+        state.title = e.target.value; renderAll();
+      });
+      document.getElementById('tripDateInput').addEventListener('input', (e) => {
+        state.date = e.target.value; renderAll();
+      });
+      document.getElementById('tripNoteInput').addEventListener('input', (e) => {
+        state.note = e.target.value; renderAll();
+      });
+      document.getElementById('packingInput').addEventListener('input', (e) => {
+        state.packing = e.target.value; renderAll();
+      });
+
+      document.getElementById('addScheduleItemBtn').addEventListener('click', () => {
+        state.days[state.activeDay].push({
+          time: '14:00',
+          title: '新しい予定スポット',
+          memo: '',
+          cat: 'photo',
+          badge: ''
+        });
+        renderScheduleEditorList();
+        renderAll();
+      });
+
+      document.getElementById('membersInput').addEventListener('input', (e) => {
+        state.members = e.target.value;
+        renderExpenseEditorList();
+        updateSettlementSummaryDOM();
+        renderAll();
+      });
+
+      document.getElementById('addExpenseBtn').addEventListener('click', () => {
+        const firstMember = getMemberList()[0] || '__BUDGET__';
+        state.expenses.push({
+          title: 'カフェ・おやつ代',
+          amount: 2400,
+          paidBy: firstMember
+        });
+        renderExpenseEditorList();
+        updateSettlementSummaryDOM();
+        renderAll();
+      });
+
+      document.getElementById('clockGuideToggle').addEventListener('change', (e) => {
+        state.showClockGuide = e.target.checked;
+        renderAll();
+      });
+      document.getElementById('clockMarginSlider').addEventListener('input', (e) => {
+        state.clockMargin = Number(e.target.value);
+        document.getElementById('clockMarginVal').textContent = `${state.clockMargin} px`;
+        renderAll();
+      });
+      document.getElementById('oshiColorPicker').addEventListener('input', (e) => {
+        state.oshiColor = e.target.value;
+        document.getElementById('oshiColorHex').textContent = state.oshiColor.toUpperCase();
+        renderThemeButtons();
+        renderAll();
+      });
+      document.getElementById('showCustomColophonToggle').addEventListener('change', (e) => {
+        state.showCustomColophon = e.target.checked;
+        renderAll();
+      });
+      document.getElementById('customColophonInput').addEventListener('input', (e) => {
+        state.customColophon = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('copyLineTextBtn').addEventListener('click', () => {
+        copyTextFallback(generateLinePlainText());
+        showToast('LINEのトークにそのまま貼れるしおり＆精算メモをコピーしました！');
+      });
+
+      document.getElementById('shareUrlBtn').addEventListener('click', () => {
+        try {
+          const payload = {
+            title: state.title,
+            date: state.date,
+            note: state.note,
+            themeId: state.themeId,
+            packing: state.packing,
+            members: state.members,
+            days: state.days,
+            expenses: state.expenses
+          };
+          const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+          const shareUrl = `${location.origin}${location.pathname}#plan=${encodeURIComponent(b64)}`;
+          history.replaceState(null, '', `#plan=${encodeURIComponent(b64)}`);
+          copyTextFallback(shareUrl);
+          showToast('同行者にそのまま送れる「しおり共有URL」をコピーしました！');
+        } catch {
+          copyTextFallback(generateLinePlainText());
+          showToast('LINE用テキストメモをコピーしました！');
+        }
+      });
+
+      document.getElementById('mainSaveBtn').addEventListener('click', handleExportPNG);
+      document.getElementById('headerSaveBtn').addEventListener('click', handleExportPNG);
+
+      document.getElementById('openPassModalBtn').addEventListener('click', openPassModal);
+      document.getElementById('colophonUnlockBtn').addEventListener('click', openPassModal);
+      document.getElementById('closePassModalBtn').addEventListener('click', closePassModal);
+      document.getElementById('passModal').addEventListener('click', (e) => {
+        if (e.target.id === 'passModal') closePassModal();
+      });
+      document.getElementById('verifyPassBtn').addEventListener('click', handleVerifyPass);
+      document.getElementById('passCodeInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleVerifyPass();
+      });
+
+      document.getElementById('mobileShowEditorBtn').addEventListener('click', () => switchMobilePane('editor'));
+      document.getElementById('mobileShowPreviewBtn').addEventListener('click', () => switchMobilePane('preview'));
+    }
+
+    function setFormatMode(fmt) {
+      state.format = fmt;
+      document.querySelectorAll('.fmt-btn').forEach(b => {
+        if (b.dataset.format === fmt) {
+          b.className = 'fmt-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-sumi-900 text-paper-50 shadow-sm whitespace-nowrap transition';
+        } else {
+          b.className = 'fmt-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-sumi-800 hover:text-sumi-900 whitespace-nowrap transition';
+        }
+      });
+      document.getElementById('clockGuideToggleWrap').classList.toggle('hidden', fmt !== 'lockscreen');
+      renderAll();
+    }
+
+    function switchMobilePane(mode) {
+      const editor = document.getElementById('editorPane');
+      const preview = document.getElementById('previewPane');
+      const btnE = document.getElementById('mobileShowEditorBtn');
+      const btnP = document.getElementById('mobileShowPreviewBtn');
+
+      if (mode === 'preview') {
+        editor.classList.add('hidden');
+        preview.classList.remove('hidden');
+        preview.classList.add('flex');
+        btnP.className = 'py-2 rounded-xl text-xs font-bold bg-sumi-900 text-paper-50 transition';
+        btnE.className = 'py-2 rounded-xl text-xs font-bold bg-paper-200 text-sumi-800 transition';
+        renderAll();
+      } else {
+        preview.classList.add('hidden');
+        preview.classList.remove('flex');
+        editor.classList.remove('hidden');
+        btnE.className = 'py-2 rounded-xl text-xs font-bold bg-sumi-900 text-paper-50 transition';
+        btnP.className = 'py-2 rounded-xl text-xs font-bold bg-terracotta-500 text-white shadow-sm transition';
+      }
+    }
+
+    function handleExportPNG() {
+      if (!state.hasPass && isUsingPlusFeatures()) {
+        openPassModal();
+        showToast('特別装丁ペーパーおよびDAY 2の保存には「PROパス」が必要です');
+        return;
+      }
+
+      renderAll(true);
+
+      const fname = `michishirube_${state.format}_day${state.activeDay}.png`;
+      canvas.toBlob((blob) => {
+        renderAll(false);
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('高画質PNG画像を書き出しました！');
+      }, 'image/png', 1.0);
+    }
+
+    function openPassModal() {
+      document.getElementById('passErrorMsg').classList.add('hidden');
+      const m = document.getElementById('passModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => document.getElementById('passCodeInput').focus(), 80);
+    }
+
+    function closePassModal() {
+      const m = document.getElementById('passModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleVerifyPass() {
+      const val = document.getElementById('passCodeInput').value;
+      const ok = verifyPassCode(val);
+      if (ok) {
+        state.hasPass = true;
+        localStorage.setItem(STORAGE_PASS_KEY, 'true');
+        closePassModal();
+        updatePassUI();
+        renderAll();
+        showToast('PROライセンスを解除しました！すべての特別装丁・DAY 2・記念日刻印が自由に使えます。');
+      } else {
+        document.getElementById('passErrorMsg').classList.remove('hidden');
+      }
+    }
+
+    function parsePackingItems() {
+      return state.packing.split(/[、,，\n]+/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function formatYen(num) {
+      return '¥' + Math.round(Number(num) || 0).toLocaleString('ja-JP');
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.arcTo(x + w, y, x + w, y + h, rad);
+      c.arcTo(x + w, y + h, x, y + h, rad);
+      c.arcTo(x, y + h, x, y, rad);
+      c.arcTo(x, y, x + w, y, rad);
+      c.closePath();
+    }
+
+    function drawDashedLine(c, x1, y1, x2, y2, color, dash = [6, 6], width = 1.5) {
+      c.save();
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.setLineDash(dash);
+      c.beginPath();
+      c.moveTo(x1, y1);
+      c.lineTo(x2, y2);
+      c.stroke();
+      c.restore();
+    }
+
+    function wrapJapaneseText(c, text, maxWidth) {
+      const chars = Array.from(text);
+      const lines = [];
+      let cur = '';
+      for (const ch of chars) {
+        const test = cur + ch;
+        if (c.measureText(test).width > maxWidth && cur.length > 0) {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function truncateText(c, text, maxWidth) {
+      if (c.measureText(text).width <= maxWidth) return text;
+      let cur = '';
+      for (const ch of Array.from(text)) {
+        if (c.measureText(cur + ch + '…').width > maxWidth) break;
+        cur += ch;
+      }
+      return cur + '…';
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16) || 200;
+      const g = parseInt(clean.substring(2, 4), 16) || 100;
+      const b = parseInt(clean.substring(4, 6), 16) || 120;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-3 rounded-xl bg-sumi-900 text-paper-50 text-xs sm:text-sm font-medium shadow-xl border border-sumi-800 transition-all duration-300 opacity-0 translate-y-2 max-w-sm';
+      el.textContent = msg;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 280);
+      }, 3300);
+    }
+  </script>
+</body>
+</html>
